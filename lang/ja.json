@@ -1,6 +1,7 @@
 {
     "permissions.category.timeclock": "勤怠打刻",
     "timeclock.nav": "勤怠打刻",
+    "timeclock.nav_manage": "チームの打刻",
     "timeclock.page_title": "自分の打刻",
     "timeclock.page_hint": "出勤と退勤を打刻します。ここには自分の打刻だけが、店舗の現地時間で表示されます。",
     "timeclock.widget_title": "打刻",

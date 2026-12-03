@@ -1,6 +1,7 @@
 {
     "permissions.category.timeclock": "Pointage",
     "timeclock.nav": "Pointage",
+    "timeclock.nav_manage": "Pointages de l'équipe",
     "timeclock.page_title": "Mon pointage",
     "timeclock.page_hint": "Pointez votre arrivée et votre départ. Vous ne voyez ici que vos propres pointages, en heure du magasin.",
     "timeclock.widget_title": "Pointer",

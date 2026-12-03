@@ -93,5 +93,8 @@
         @endforeach
     @endif
 
-    <p><a href="{{ route('bundle.timeclock.index') }}">{{ __('timeclock.back') }}</a></p>
+    {{-- Un gérant sans `clock` n'a pas la page « Mon pointage » (403) : pas de lien vers elle. --}}
+    @if ($peutPointer)
+        <p><a href="{{ route('bundle.timeclock.index') }}">{{ __('timeclock.back') }}</a></p>
+    @endif
 @endcomponent

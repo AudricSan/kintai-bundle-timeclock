@@ -62,6 +62,7 @@ final class TimeclockController
             'magasins' => Pointeuse::magasinsLisibles($acteur),
             'magasinId' => $magasinId,
             'gerables' => Pointeuse::perimetre($acteur, 'timeclock.manage'),
+            'peutPointer' => Pointeuse::perimetre($acteur, 'timeclock.clock') !== [],
             'du' => $du,
             'au' => $au,
             'limite' => Pointeuse::LIMITE_LISTE,

@@ -20,5 +20,6 @@
         <p>{{ __('timeclock.journal_none') }}</p>
     @endforelse
 
+    {{-- `manage` seul (sans `view`) : la page de gestion répondrait 403 ; le lien n'est utile qu'avec `view`. --}}
     <p><a href="{{ route('bundle.timeclock.manage') }}">{{ __('timeclock.back_manage') }}</a></p>
 @endcomponent

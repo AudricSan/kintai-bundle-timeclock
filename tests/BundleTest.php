@@ -79,9 +79,16 @@ final class BundleTest extends BaseTestCase
         $bundle = new TimeclockBundle;
 
         $this->assertSame(['timeclock' => ['clock', 'view', 'manage']], $bundle->permissions());
-        $this->assertContains($bundle->navigation()[0]->permission, self::PERMISSIONS);
         $this->assertContains($bundle->widgets()[0]->permission, self::PERMISSIONS);
-        $this->assertArrayHasKey($bundle->navigation()[0]->libelle, $this->langue('fr'));
+
+        // Une entrée par permission d'accès : un gérant sans `clock` atteint quand même la gestion.
+        $this->assertSame(['timeclock.clock', 'timeclock.view'], array_map(fn ($entree) => $entree->permission, $bundle->navigation()));
+        $this->assertSame(['index', 'manage'], array_map(fn ($entree) => $entree->route, $bundle->navigation()));
+
+        foreach ($bundle->navigation() as $entree) {
+            $this->assertContains($entree->permission, self::PERMISSIONS);
+            $this->assertArrayHasKey($entree->libelle, $this->langue('fr'));
+        }
         $this->assertFileExists(self::RACINE.'/resources/views/'.str_replace('.', '/', $bundle->widgets()[0]->vue).'.blade.php');
 
         $fournisseurs = $bundle->fournisseursPointages();

@@ -52,7 +52,11 @@ final class TimeclockBundle extends Bundle
     /** @return list<Navigation> */
     public function navigation(): array
     {
-        return [new Navigation('timeclock.nav', 'index', 'timeclock.clock', 40)];
+        // Deux entrées : un gérant qui lit les pointages sans pointer lui-même n'a pas `clock` et doit quand même atteindre la gestion.
+        return [
+            new Navigation('timeclock.nav', 'index', 'timeclock.clock', 40),
+            new Navigation('timeclock.nav_manage', 'manage', 'timeclock.view', 41),
+        ];
     }
 
     /**

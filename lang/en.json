@@ -1,6 +1,7 @@
 {
     "permissions.category.timeclock": "Timeclock",
     "timeclock.nav": "Timeclock",
+    "timeclock.nav_manage": "Team timeclock",
     "timeclock.page_title": "My timeclock",
     "timeclock.page_hint": "Clock in and out. Here you only see your own entries, in the store's local time.",
     "timeclock.widget_title": "Clock in/out",
