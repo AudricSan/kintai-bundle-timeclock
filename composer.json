@@ -1,0 +1,27 @@
+{
+    "name": "kintai/bundle-timeclock",
+    "description": "Bundle officiel Kintai : pointage des entrées et sorties, historique et corrections par les gérants.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kintai\\Bundles\\Timeclock\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kintai\\Bundles\\Timeclock\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

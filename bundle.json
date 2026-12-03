@@ -1,0 +1,14 @@
+{
+    "slug": "timeclock",
+    "nom": "Pointage",
+    "version": "0.1.0",
+    "noyau_min": "0.0.1",
+    "auteur": "Kintai",
+    "confiance": "officiel",
+    "classe": "Kintai\\Bundles\\Timeclock\\TimeclockBundle",
+    "autoload": {
+        "Kintai\\Bundles\\Timeclock\\": "src/"
+    },
+    "contrat": 1,
+    "contrat_revision": 3
+}
