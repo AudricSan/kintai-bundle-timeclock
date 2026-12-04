@@ -60,3 +60,11 @@ prévu » et les alertes de retard restent à écrire côté noyau.
 
 Les tests s'appuient sur `kintai-app` voisin (ou `KINTAI_APP_PATH`) pour le contrat et Illuminate, dans un mini-conteneur
 (SQLite en mémoire, tables du noyau reproduites).
+
+## Analyse statique
+
+PHPStan niveau 6, sans baseline (`phpstan.neon`), lancé avec le binaire de l'application hôte, depuis la racine du bundle :
+
+```
+KINTAI_APP_PATH=D:/audri/Xamp/htdocs/kintai-app ../kintai-app/vendor/bin/phpstan analyse -c phpstan.neon --no-progress --memory-limit=1G
+```
