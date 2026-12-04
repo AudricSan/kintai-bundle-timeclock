@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Translation\FileLoader;
 use Illuminate\Translation\Translator;
 use Illuminate\Validation\Factory as ValidationFactory;
+use Kintai\Contract\Droits\DroitsMagasin;
 use Monolog\Handler\TestHandler;
 use Monolog\Logger as MonologLogger;
 use PHPUnit\Framework\TestCase as BaseTestCase;
@@ -23,8 +24,8 @@ use ReflectionProperty;
 
 /**
  * Mini-conteneur Illuminate : traducteur (langues du bundle) et base SQLite en mémoire avec les migrations du bundle,
- * plus les tables `users`, `stores`, `role_assignments` et `role_permissions` du noyau (colonnes réelles utiles au
- * bundle) : le bundle y lit sans que l'application complète soit chargée.
+ * plus les tables `users`, `stores`, `store_user` et `shifts` du noyau (colonnes réelles utiles au bundle). Les droits
+ * passent par un faux `DroitsMagasin` du contrat lié au conteneur.
  */
 abstract class TestCase extends BaseTestCase
 {
@@ -32,6 +33,9 @@ abstract class TestCase extends BaseTestCase
 
     /** Journal en mémoire (avertissements du bundle). */
     protected TestHandler $journal;
+
+    /** Faux service de droits du contrat (révision 6), lié au conteneur. */
+    protected FauxDroitsMagasin $droitsMagasin;
 
     protected function setUp(): void
     {
@@ -61,6 +65,9 @@ abstract class TestCase extends BaseTestCase
 
         $this->journal = new TestHandler;
         $conteneur->instance('log', new IlluminateLogger(new MonologLogger('test', [$this->journal])));
+
+        $this->droitsMagasin = new FauxDroitsMagasin;
+        $conteneur->instance(DroitsMagasin::class, $this->droitsMagasin);
 
         $this->tablesDuNoyau();
 
@@ -115,17 +122,6 @@ abstract class TestCase extends BaseTestCase
             $table->date('date_locale');
             $table->softDeletes();
         });
-
-        Schema::create('role_permissions', function (Blueprint $table) {
-            $table->unsignedBigInteger('role_id');
-            $table->string('cle');
-        });
-
-        Schema::create('role_assignments', function (Blueprint $table) {
-            $table->unsignedBigInteger('user_id');
-            $table->unsignedBigInteger('role_id');
-            $table->unsignedBigInteger('store_id')->nullable();
-        });
     }
 
     /** Shift planifié (instants UTC « Y-m-d H:i:s »). */
@@ -163,18 +159,12 @@ abstract class TestCase extends BaseTestCase
     }
 
     /**
-     * Donne des permissions à un utilisateur par un rôle sur mesure : global (`$magasinId` nul) ou propre à un magasin.
+     * Donne des permissions à un utilisateur (faux `DroitsMagasin`) : globales (`$magasinId` nul) ou propres à un magasin.
      *
      * @param  list<string>  $cles
      */
     protected function droits(int $userId, array $cles, ?int $magasinId = null): void
     {
-        $roleId = (int) DB::table('role_permissions')->max('role_id') + 1;
-
-        foreach ($cles as $cle) {
-            DB::table('role_permissions')->insert(['role_id' => $roleId, 'cle' => $cle]);
-        }
-
-        DB::table('role_assignments')->insert(['user_id' => $userId, 'role_id' => $roleId, 'store_id' => $magasinId]);
+        $this->droitsMagasin->accorder($userId, $cles, $magasinId);
     }
 }

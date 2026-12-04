@@ -27,8 +27,8 @@ final class BundleTest extends BaseTestCase
         $this->assertSame('officiel', $manifest->confiance);
         $this->assertSame('0.1.0', $manifest->version);
         $this->assertSame(1, $manifest->contrat);
-        // Révision 3 (fournisseur de pointages) : ni notifications ni écriture de shifts, donc pas de révision 4.
-        $this->assertSame(3, $manifest->contratRevision);
+        // Révision 6 : fournisseur de pointages (3) et droits par magasin via `DroitsMagasin` ; ni notifications ni écriture de shifts.
+        $this->assertSame(6, $manifest->contratRevision);
         $this->assertSame(TimeclockBundle::class, $manifest->classe);
         $this->assertNull($manifest->compatibleAvec('0.0.1'));
     }

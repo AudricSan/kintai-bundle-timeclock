@@ -32,14 +32,14 @@ gérants (avec journal) et fourniture des heures réelles au noyau (`fournisseur
 
 `timeclock.clock`, `timeclock.view`, `timeclock.manage`. À l'activation, seul le rôle propriétaire les reçoit : les autres rôles
 se règlent dans l'écran des rôles. Le middleware du noyau ne dit que « détenue quelque part » : le périmètre exact est revérifié
-par magasin à chaque action (classe `Droits`, même sémantique que le noyau : `store_id` nul = rôle global).
+par magasin à chaque action (service `DroitsMagasin` du contrat, résolu par le conteneur : rôle global = toute l'organisation, sinon rôle limité au magasin).
 
 ## Couplage au noyau
 
 Le bundle n'importe rien de l'application (`App\`). Il lit par requêtes les tables du noyau `users` (`actif`), `stores` (`nom`,
-`fuseau`, `actif`, `deleted_at`), `store_user` (`actif`), `shifts` (`debut_utc`, `fin_utc`, `deleted_at`), `role_assignments` et
-`role_permissions` : un changement de ce schéma côté noyau est à répercuter dans `Droits` et `Pointeuse`. Contrat : `contrat` 1,
-`contrat_revision` 3.
+`fuseau`, `actif`, `deleted_at`), `store_user` (`actif`) et `shifts` (`debut_utc`, `fin_utc`, `deleted_at`) : un changement de ce
+schéma côté noyau est à répercuter dans `Pointeuse`. Les droits par magasin passent par `Kintai\Contract\Droits\DroitsMagasin`.
+Contrat : `contrat` 1, `contrat_revision` 6.
 
 Au jour de ce bundle, **aucun écran du noyau ne consomme encore `Pointages`** : le fournisseur est prêt, mais le planning « réel vs
 prévu » et les alertes de retard restent à écrire côté noyau.

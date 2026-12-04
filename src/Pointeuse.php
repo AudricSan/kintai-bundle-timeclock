@@ -11,6 +11,7 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Kintai\Contract\Droits\DroitsMagasin;
 use stdClass;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
@@ -311,7 +312,7 @@ final class Pointeuse
     {
         $magasin = DB::table('timeclock_pointages')->where('id', $pointageId)->value('store_id');
 
-        if ($magasin === null || ! Droits::peut($acteurId, 'timeclock.manage', (int) $magasin)) {
+        if ($magasin === null || ! self::droits()->peut($acteurId, 'timeclock.manage', (int) $magasin)) {
             throw new NotFoundHttpException(__('timeclock.error_not_found'));
         }
 
@@ -371,8 +372,10 @@ final class Pointeuse
             ->where('s.actif', true)->whereNull('s.deleted_at')
             ->orderBy('s.nom');
 
-        if (! Droits::global($userId, 'timeclock.clock')) {
-            $requete->whereIn('s.id', Droits::magasins($userId, 'timeclock.clock'));
+        $perimetre = self::perimetre($userId, 'timeclock.clock');
+
+        if ($perimetre !== null) {
+            $requete->whereIn('s.id', $perimetre);
         }
 
         $magasins = [];
@@ -391,7 +394,13 @@ final class Pointeuse
      */
     public static function perimetre(int $acteurId, string $cle): ?array
     {
-        return Droits::global($acteurId, $cle) ? null : Droits::magasins($acteurId, $cle);
+        return self::droits()->magasinsPour($acteurId, $cle);
+    }
+
+    /** Service de droits par magasin du contrat (révision 6), résolu par le conteneur. */
+    private static function droits(): DroitsMagasin
+    {
+        return app(DroitsMagasin::class);
     }
 
     private static function pointageOuvert(int $userId): ?stdClass
@@ -413,7 +422,7 @@ final class Pointeuse
             ->where('p.id', $pointageId)->whereNull('p.deleted_at')
             ->first(['p.*', 's.fuseau']);
 
-        if (! $pointage instanceof stdClass || ! Droits::peut($acteurId, 'timeclock.manage', (int) $pointage->store_id)) {
+        if (! $pointage instanceof stdClass || ! self::droits()->peut($acteurId, 'timeclock.manage', (int) $pointage->store_id)) {
             throw new NotFoundHttpException(__('timeclock.error_not_found'));
         }
 
