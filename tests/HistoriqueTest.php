@@ -41,7 +41,10 @@ final class HistoriqueTest extends TestCase
         DB::table('timeclock_pointages')->where('id', 5)->update(['deleted_at' => '2027-03-11 10:00:00']);
     }
 
-    /** @param  list<\stdClass>  $lignes @return list<int> */
+    /**
+     * @param  list<\stdClass>  $lignes
+     * @return list<int>
+     */
     private function ids(array $lignes): array
     {
         return array_map(fn (\stdClass $l): int => (int) $l->id, $lignes);

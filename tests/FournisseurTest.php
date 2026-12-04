@@ -30,7 +30,10 @@ final class FournisseurTest extends TestCase
         DB::table('timeclock_pointages')->where('id', 5)->update(['deleted_at' => '2027-03-10 15:00:00']);
     }
 
-    /** @param  list<Pointage>  $pointages @return list<int> */
+    /**
+     * @param  list<Pointage>  $pointages
+     * @return list<int>
+     */
     private function utilisateurs(array $pointages): array
     {
         return array_map(fn (Pointage $p): int => $p->utilisateurId, $pointages);
